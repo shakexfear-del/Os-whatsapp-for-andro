@@ -1,0 +1,84 @@
+
+Here are key actions taken for the app:
+
+Built
+Un VoiceEngine.smali + MainActivity.smali-la irundha motha DSP-ayum (GAIN, DRIVE, sat/clip/tube/fold/crush/scream, 10X PACK, PIERCE, ANTI, IN-HEAD, RMS MAX, LOUD MAX, ZERO LIM, MULTIBAND) namma 18+ JMYT!! files-la edhuvum kalakkama, thaniyaa WhatsApp (web.whatsapp.com)-ku 1:1 convert panni ready pannitten macha:
+Phone-la udane test panna (Kiwi Browser standalone extension ZIP — PC/Android Studio thevai illa):
+https://ais-dev-tyyibflrknckwhuqkrbfdu-320641780544.asia-northeast1.run.app/isai-whatsapp-kiwi-extension.zip
+APK build panna (Full Android Studio Kotlin source ZIP):
+https://ais-dev-tyyibflrknckwhuqkrbfdu-320641780544.asia-northeast1.run.app/isai-whatsapp-android-source.zip
+Use pannura murai (Normal non-rooted phone): Kiwi Browser-la isai-whatsapp-kiwi-extension.zip-a load panni, Desktop Site on panni web.whatsapp.com Linked Devices QR connect pannu — official WhatsApp APK calls OS lock-la irukkum, aana web.whatsapp.com voice notes / WebRTC browser calls-la indha exact VoiceEngine FX live-aa work aagum!
+Voice change aguthu + browser vendam app ah venum
+Gemini 4 Hydrogen
+Ran for 1m 33s
+
+Action history
+Here are key actions taken for the app:
+
+Built
+"Voice change aguthu" fix pannitten macha — un original Discord code-la default-aa scream mode (sin distortion) + WIDTH 150 (24ms delay) + GAIN 400 / DRIVE 280 irundhadhala thaan voice maari robot/distorted-aa ketuchu. Ippo default-a clean natural loud (sat mode, WIDTH 100 zero-delay, GAIN 180, DRIVE 115) ku mathitten — un real voice maarama loud-aa irukkum.
+"Browser vendam app ah venum" pathi honest-aa solliduren:
+Indha server-la Android SDK / Gradle illathathala direct .apk compile panna mudiyathu.
+Aana Android App Kotlin source ZIP kulla ippo auto APK builder (.github/workflows/build-apk.yml) sethutten — un phone-laye GitHub-la upload panni Actions -> Run workflow click pannaa Android Studio/PC illamaye app-debug.apk build aagi download aagidum (illa Android Studio-la build pannalam):
+https://ais-dev-tyyibflrknckwhuqkrbfdu-320641780544.asia-northeast1.run.app/isai-whatsapp-android-source.zip
+(Updated clean-voice Kiwi ZIP: https://ais-dev-tyyibflrknckwhuqkrbfdu-320641780544.asia-northeast1.run.app/isai-whatsapp-kiwi-extension.zip — namma 18+ JMYT!! files-la edhuvum touch pannala.)
+Daii os whatsapp ah namma android ku kondu vara porom
+Gemini 4 Hydrogen
+Ran for 20s
+Sari da! "OS WhatsApp" nu nee etha solra nu mattum confirm pannu:
+iOS WhatsApp (iPhone look/UI) ah namma Android app (ISAI WhatsApp FX) kulla native UI + Voice FX ah kondu varalama?
+Open-Source WhatsApp (browser illama axcord maari full native Android app + Linked Devices protocol) ah build pannalama?
+Illa un kitta already iOS WhatsApp / OS WhatsApp APK iruku, athula namma VoiceEngine ah MT Manager mooliyama inject pannanuma?
+Un kitta entha APK irundhaalum athoda package name / AndroidManifest.xml anuppu, illa 1 or 2 la ethu venum nu sollu—udane start pannidalam!
+Namma than ready pananum + namma voice engine add pananum
+Gemini 4 Hydrogen
+Ran for 3m 1s
+
+Action history
+Here are key actions taken for the app:
+
+Built
+Isai iOS WhatsApp Android app project ah iOS UI + unga VoiceEngine oda ready panniyachu (ithu 18+ JMYT!! project oda serama completely separate ah irukum). Ithula iOS Dark/Light mode, bottom Updates / Calls / Chats / FX Lab tab bar, phone screen ku fit aagura single-pane < Chats flow, plus voice maarama iruka default CLEAN preset oda LOUD / PIERCE / TUBE / SCREAM 1-tap presets & full sliders add pannirukom.
+Inga web environment la Android SDK/Gradle illathathala direct .apk compile panna mudiyathu, so keela irukura link la source ZIP download panni un phone laye free GitHub Actions mooliyama .apk build pannikalam:
+Android App Source ZIP: https://ais-dev-tyyibflrknckwhuqkrbfdu-320641780544.asia-northeast1.run.app/isai-whatsapp-android-source.zip
+ZIP ah extract panni GitHub repo la .github folder oda upload pannitu Actions -> Run workflow kudutha 2 mins la app-debug.apk ready aagidum; install panni "Link with phone number" la login panni test pannu!
+Ena pananum
+2026_12_01_22_49_54.jpg
+2026_12_01_22_49_54.jpg
+Gemini 4 Hydrogen
+Ran for 15s
+Ippo nee .github/workflows/main.yml file create panra page la iruka da. Athula keela irukura code ah copy panni Enter file contents here la paste panni, mela irukura green Commit changes... button ah press pannu:
+Yaml
+name: Build Isai WhatsApp FX APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Isai-WhatsApp-FX-debug-apk
+          path: 
